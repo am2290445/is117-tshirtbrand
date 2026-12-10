@@ -34,13 +34,13 @@ nav a, .nav-shop { text-decoration:none; font-size:.9rem; }
 .bag-button,.outline { border:1px solid var(--ink); background:transparent; padding:8px 14px; }
 .crumb { margin:22px 0 16px; font-size:.8rem; color:var(--muted); }
 .product { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(24px,5vw,78px); align-items:start; }
-.gallery { display:grid; grid-template-columns:70px minmax(0,1fr); gap:12px; }
-.thumbs { display:grid; align-content:start; gap:8px; }
-.thumbs button { padding:0; border:1px solid transparent; background:var(--soft); }
-.thumbs button[aria-pressed="true"] { border-color:var(--green); }
+.gallery { min-width:0; }
+.photo-controls { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.photo-controls [aria-pressed="true"] { background:var(--green); color:white; }
+.model-photo { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
+.model-photo[hidden] { display:none; }
 .photo { background-color:var(--soft); background-image:var(--catalog); background-size:200% 200%; aspect-ratio:1; }
 .view { position:relative; background:var(--soft); }
-.view-label { position:absolute; bottom:12px; left:12px; margin:0; padding:5px 9px; background:var(--paper); font-size:.75rem; }
 .info { padding:16px 0 0; }
 .kicker { text-transform:uppercase; letter-spacing:.14em; font-size:.73rem; color:var(--muted); font-weight:bold; margin:0 0 8px; }
 h1,h2 { font:400 clamp(2.5rem,5vw,5.4rem)/.97 Georgia,serif; letter-spacing:-.065em; margin:0 0 14px; }
@@ -56,15 +56,15 @@ legend { font-weight:bold; margin-bottom:8px; }
 .options span { display:grid; place-items:center; min-width:46px; min-height:44px; border:1px solid var(--line); }
 .options input:checked + span { border:2px solid var(--green); }
 .options input:focus-visible + span { outline:2px solid #466148; outline-offset:3px; }
-.swatch span::before { content:""; width:24px; height:24px; background:var(--swatch); border:1px solid #0003; border-radius:50%; }
 .buy { display:flex; gap:8px; margin-top:8px; }
 .buy label { display:grid; gap:2px; font-size:.76rem; }
 .buy input { width:65px; padding:2px 6px; border:1px solid var(--line); background:white; }
 .primary { border:1px solid var(--green); background:var(--green); color:white; padding:11px 18px; font-weight:bold; }
 .buy .primary { flex:1; }
 .hint { font-size:.78rem; color:var(--muted); min-height:1.3em; }
-.color-picker { padding-top:16px; border-top:1px solid #879b80; }
-.color-picker legend { float:left; width:100%; }
+.color-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.color-options span { display:block; padding:5px; text-align:center; }
+.color-options .photo { margin-bottom:4px; }
 .shop-feedback { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 16px; }
 .shop-feedback .hint { margin:0; }
 .view-bag { padding:4px 0; border:0; background:none; text-decoration:underline; white-space:nowrap; font-size:.88rem; }
@@ -82,10 +82,12 @@ legend { font-weight:bold; margin-bottom:8px; }
 .product-guide { display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,5vw,68px); padding:22px 0 30px; border-bottom:1px solid var(--line); }
 .product-guide h2 { font-size:clamp(2rem,4vw,3rem); margin:0 0 8px; }
 .product-guide p { margin:0; color:var(--muted); }
-#shop { margin:0 0 28px; padding:clamp(14px,4vw,44px); background:var(--sage); border:1px solid #879b80; }
+#shop { margin:0 0 28px; }
+.shop-card { padding:clamp(14px,4vw,44px); background:var(--sage); border:1px solid #879b80; }
+.shop-card + .shop-card { margin-top:16px; background:var(--sage-light); }
+.color-buy { display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,5vw,60px); align-items:start; }
 #shop .options span { background:var(--sage-light); border-color:#879b80; }
 #shop .options input:checked + span { background:#f8faf6; border-color:var(--green); }
-#shop .view-label { background:#f0f5ec; }
 #product-title:focus { outline:none; }
 footer { display:flex; justify-content:space-between; gap:12px; padding-block:28px; font-size:.82rem; }
 dialog { position:fixed; inset:0 0 0 auto; margin:0; width:min(440px,100%); height:100%; max-height:none; max-width:100%; border:0; padding:22px; background:var(--paper); color:var(--ink); }
@@ -105,8 +107,7 @@ dialog::backdrop { background:#18221985; }
   .wrap { width:calc(100% - 32px); }
   .intro { grid-template-columns:1fr; }
   .product { grid-template-columns:1fr; gap:14px; }
-  .gallery { grid-template-columns:1fr; }
-  .thumbs { grid-row:2; grid-template-columns:repeat(4,1fr); }
+  .color-buy { grid-template-columns:1fr; gap:0; }
   .info { padding-top:0; }
   .style { margin:24px 0; padding:18px; }
   .style-grid { grid-template-columns:1fr; }
@@ -169,21 +170,25 @@ dialog::backdrop { background:#18221985; }
   </section>
   <div id="shop" hidden>
   <p class="crumb">Shop / T-shirts / Everyday Tee</p>
-  <section class="product" aria-labelledby="product-title">
+  <section class="product shop-card" aria-labelledby="product-title">
     <div class="gallery">
-      <div class="thumbs" id="thumbs" aria-label="Product photos"></div>
       <div class="view">
-        <div class="photo" id="hero-photo" role="img"></div>
-        <p class="view-label" id="view-label"></p>
+        <div class="photo" id="white-photo" role="img" aria-label="Chalk white Everyday Tee laid flat"></div>
+        <img class="model-photo" id="white-model" alt="Model wearing the white Everyday Tee with jeans" hidden>
+      </div>
+      <div class="photo-controls" aria-label="White tee photo views">
+        <button type="button" class="outline" id="show-flat" aria-pressed="true">Product photo</button>
+        <button type="button" class="outline" id="show-model" aria-pressed="false">On a model</button>
       </div>
     </div>
     <div class="info">
       <p class="kicker">Elsewhere essentials</p>
-      <h2 id="product-title" tabindex="-1">The Everyday Tee</h2>
+      <h2 id="product-title" tabindex="-1">The White Everyday Tee</h2>
       <p class="price">$15.00</p>
       <p class="description">A classic crew neck with a clean silhouette. Wear it tucked, layered, or straight out of the drawer.</p>
       <form id="product-form">
-        <p class="kicker">Selected color · <span id="color-name">Chalk (white)</span></p>
+        <input type="hidden" name="color" value="Chalk">
+        <p class="kicker">Chalk white</p>
         <fieldset><legend>Size</legend><div class="options" id="sizes"></div></fieldset>
         <div class="buy">
           <label>Quantity <input name="quantity" type="number" value="1" min="1" max="10" required></label>
@@ -193,9 +198,26 @@ dialog::backdrop { background:#18221985; }
           <p class="hint" id="shop-status" role="status"></p>
           <button id="view-bag" class="view-bag" type="button">View bag (0)</button>
         </div>
-        <fieldset class="color-picker"><legend>Explore other colors</legend><div class="options" id="colors"></div></fieldset>
       </form>
     </div>
+  </section>
+  <section class="shop-card" aria-labelledby="color-title">
+    <h2 id="color-title">The Everyday Tee in color</h2>
+    <p class="description">Choose Ink, Moss, or Haze. Each tee is $15.00.</p>
+    <form id="color-form" class="color-buy">
+      <fieldset><legend>Color</legend><div class="options color-options" id="colors"></div></fieldset>
+      <div>
+        <fieldset><legend>Size</legend><div class="options" id="color-sizes"></div></fieldset>
+        <div class="buy">
+          <label>Quantity <input name="quantity" type="number" value="1" min="1" max="10" required></label>
+          <button class="primary" type="submit">Add color to bag</button>
+        </div>
+        <div class="shop-feedback">
+          <p class="hint" id="color-status" role="status"></p>
+          <button id="view-color-bag" class="view-bag" type="button">View bag (0)</button>
+        </div>
+      </div>
+    </form>
   </section>
   </div>
 </main>
@@ -212,10 +234,10 @@ dialog::backdrop { background:#18221985; }
 if (location.hash === '#builds') location.replace('#style');
 
 const variants = {
-  Chalk: { hex: '#f0ede1', position: '0% 0%' },
-  Ink: { hex: '#353535', position: '100% 0%' },
-  Moss: { hex: '#83917b', position: '0% 100%' },
-  Haze: { hex: '#c2afda', position: '100% 100%' }
+  Chalk: { position: '0% 0%' },
+  Ink: { position: '100% 0%' },
+  Moss: { position: '0% 100%' },
+  Haze: { position: '100% 100%' }
 };
 const shopButtons = document.querySelectorAll('[data-open-shop]');
 for (const button of shopButtons) {
@@ -252,67 +274,48 @@ function preview(color, photo) {
   photo.style.backgroundPosition = variants[color].position;
 }
 
-function selectPhoto(color) {
-  const photo = get('hero-photo');
-  const label = color + ' Everyday Tee';
-  preview(color, photo);
-  photo.setAttribute('aria-label', label);
-  get('view-label').textContent = label;
-  get('color-name').textContent = color === 'Chalk' ? 'Chalk (white)' : color;
-  for (const button of get('thumbs').children) {
-    button.setAttribute('aria-pressed', String(button.dataset.color === color));
-  }
-}
-
-function makeOption(group, name, checked, variant) {
+function makeOption(container, group, name) {
   const label = document.createElement('label');
   const input = document.createElement('input');
   const face = document.createElement('span');
   input.type = 'radio';
   input.name = group;
   input.value = name;
-  input.checked = checked;
   input.required = true;
   input.setAttribute('aria-label', name);
-  if (variant) {
-    label.className = 'swatch';
-    label.style.setProperty('--swatch', variant.hex);
-    input.addEventListener('change', () => {
-      selectPhoto(name);
-    });
-  } else {
-    face.textContent = name;
+  if (group === 'color') {
+    const photo = document.createElement('div');
+    photo.className = 'photo';
+    preview(name, photo);
+    face.append(photo);
   }
+  face.append(name);
   label.append(input, face);
-  get(group + 's').append(label);
+  get(container).append(label);
 }
 
-for (const [name, variant] of Object.entries(variants)) {
-  makeOption('color', name, name === 'Chalk', variant);
+for (const color of ['Ink', 'Moss', 'Haze']) makeOption('colors', 'color', color);
+for (const size of sizes) {
+  makeOption('sizes', 'size', size);
+  makeOption('color-sizes', 'size', size);
 }
-for (const size of sizes) makeOption('size', size, false);
-for (const color of Object.keys(variants)) {
-  const button = document.createElement('button');
-  const thumbnail = document.createElement('div');
-  button.type = 'button';
-  button.dataset.color = color;
-  button.setAttribute('aria-label', 'View ' + color + ' photo');
-  thumbnail.className = 'photo';
-  preview(color, thumbnail);
-  button.append(thumbnail);
-  button.addEventListener('click', () => {
-    document.querySelector('input[name="color"][value="' + color + '"]').checked = true;
-    selectPhoto(color);
-  });
-  get('thumbs').append(button);
+preview('Chalk', get('white-photo'));
+get('white-model').src = document.querySelector('.intro-photo').src;
+function showWhiteView(onModel) {
+  get('white-photo').hidden = onModel;
+  get('white-model').hidden = !onModel;
+  get('show-flat').setAttribute('aria-pressed', String(!onModel));
+  get('show-model').setAttribute('aria-pressed', String(onModel));
 }
-selectPhoto('Chalk');
+get('show-flat').addEventListener('click', () => showWhiteView(false));
+get('show-model').addEventListener('click', () => showWhiteView(true));
 
 function renderBag() {
   const list = get('items');
   list.replaceChildren();
   get('open-bag').textContent = 'Bag (' + items.length + ')';
   get('view-bag').textContent = 'View bag (' + items.length + ')';
+  get('view-color-bag').textContent = 'View bag (' + items.length + ')';
   get('subtotal').textContent = dollars.format(items.length * price);
   get('empty').hidden = items.length > 0;
   get('checkout').disabled = items.length === 0;
@@ -354,9 +357,10 @@ function openBag() {
 
 get('open-bag').addEventListener('click', openBag);
 get('view-bag').addEventListener('click', openBag);
+get('view-color-bag').addEventListener('click', openBag);
 get('close-bag').addEventListener('click', () => bag.close());
 bag.addEventListener('close', () => lastFocus?.focus());
-get('product-form').addEventListener('submit', event => {
+function addToBag(event, status) {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const color = form.get('color');
@@ -364,8 +368,10 @@ get('product-form').addEventListener('submit', event => {
   const count = Number(form.get('quantity'));
   items.push(...Array.from({ length: count }, () => ({ color, size })));
   save();
-  get('shop-status').textContent = count + (count === 1 ? ' shirt added to bag.' : ' shirts added to bag.');
-});
+  get(status).textContent = count + (count === 1 ? ' shirt added to bag.' : ' shirts added to bag.');
+}
+get('product-form').addEventListener('submit', event => addToBag(event, 'shop-status'));
+get('color-form').addEventListener('submit', event => addToBag(event, 'color-status'));
 get('checkout').addEventListener('click', () => {
   const total = dollars.format(items.length * price);
   items = [];
