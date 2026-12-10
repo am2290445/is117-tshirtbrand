@@ -209,6 +209,8 @@ dialog::backdrop { background:#18221985; }
   <p class="hint" id="bag-status" role="status"></p>
 </dialog>
 <script>
+if (location.hash === '#builds') location.replace('#style');
+
 const variants = {
   Chalk: { hex: '#f0ede1', position: '0% 0%' },
   Ink: { hex: '#353535', position: '100% 0%' },
