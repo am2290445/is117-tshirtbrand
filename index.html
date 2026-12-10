@@ -65,6 +65,7 @@ legend { font-weight:bold; margin-bottom:8px; }
 .color-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 .color-options span { display:block; padding:5px; text-align:center; }
 .color-options .photo { margin-bottom:4px; }
+.color-gallery > .photo { margin-bottom:12px; }
 .shop-feedback { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 16px; }
 .shop-feedback .hint { margin:0; }
 .view-bag { padding:4px 0; border:0; background:none; text-decoration:underline; white-space:nowrap; font-size:.88rem; }
@@ -205,7 +206,10 @@ dialog::backdrop { background:#18221985; }
     <h2 id="color-title">The Everyday Tee in color</h2>
     <p class="description">Choose Ink, Moss, or Haze. Each tee is $15.00.</p>
     <form id="color-form" class="color-buy">
-      <fieldset><legend>Color</legend><div class="options color-options" id="colors"></div></fieldset>
+      <div class="color-gallery">
+        <div class="photo" id="color-photo" role="img" aria-label="Ink Everyday Tee laid flat"></div>
+        <fieldset><legend>Color · <span id="selected-color">Ink</span></legend><div class="options color-options" id="colors"></div></fieldset>
+      </div>
       <div>
         <fieldset><legend>Size</legend><div class="options" id="color-sizes"></div></fieldset>
         <div class="buy">
@@ -288,6 +292,12 @@ function makeOption(container, group, name) {
     photo.className = 'photo';
     preview(name, photo);
     face.append(photo);
+    input.checked = name === 'Ink';
+    input.addEventListener('change', () => {
+      preview(name, get('color-photo'));
+      get('color-photo').setAttribute('aria-label', name + ' Everyday Tee laid flat');
+      get('selected-color').textContent = name;
+    });
   }
   face.append(name);
   label.append(input, face);
@@ -295,6 +305,7 @@ function makeOption(container, group, name) {
 }
 
 for (const color of ['Ink', 'Moss', 'Haze']) makeOption('colors', 'color', color);
+preview('Ink', get('color-photo'));
 for (const size of sizes) {
   makeOption('sizes', 'size', size);
   makeOption('color-sizes', 'size', size);
