@@ -2,12 +2,14 @@
 
 Elsewhere is a single demo storefront for the Everyday Tee, developed for IS117.
 
-## Open the storefront
+## Open the three builds
 
-- [Live storefront and style guide](https://am2290445.github.io/is117-tshirtbrand/#style)
+- [Build A — original product-first layout](https://am2290445.github.io/is117-tshirtbrand/build-a/)
+- [Build B — original styling-first layout](https://am2290445.github.io/is117-tshirtbrand/build-b/)
+- [Final build — live storefront linked from the portfolio](https://am2290445.github.io/is117-tshirtbrand/#style)
 - [How I made the project](https://am2290445.github.io/is117-tshirtbrand/process.html)
 
-Press **Shop** to open two shopping sections. The white Everyday Tee has flat and on-model photos. The color section lets you preview Ink, Moss, and Haze. Each section has separate size and quantity controls.
+In the final build, press **Shop** to open two shopping sections. The white Everyday Tee has flat and on-model photos. The color section lets you preview Ink, Moss, and Haze. Each section has separate size and quantity controls.
 
 ## Demo bag
 
