@@ -37,7 +37,7 @@ nav a, .nav-shop { text-decoration:none; font-size:.9rem; }
 .gallery { min-width:0; }
 .photo-controls { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
 .photo-controls [aria-pressed="true"] { background:var(--green); color:white; }
-.model-photo { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
+.model-photo { display:block; width:100%; aspect-ratio:1; }
 .model-photo[hidden] { display:none; }
 .photo { background-color:var(--soft); background-image:var(--catalog); background-size:200% 200%; aspect-ratio:1; }
 .view { position:relative; background:var(--soft); }
@@ -175,7 +175,7 @@ dialog::backdrop { background:#18221985; }
     <div class="gallery">
       <div class="view">
         <div class="photo" id="white-photo" role="img" aria-label="Chalk white Everyday Tee laid flat"></div>
-        <img class="model-photo" id="white-model" alt="Model wearing the white Everyday Tee with jeans" hidden>
+        <div class="model-photo style-photo" id="white-model" role="img" aria-label="The half tuck model wearing the white Everyday Tee with jeans" hidden></div>
       </div>
       <div class="photo-controls" aria-label="White tee photo views">
         <button type="button" class="outline" id="show-flat" aria-pressed="true">Product photo</button>
@@ -311,7 +311,6 @@ for (const size of sizes) {
   makeOption('color-sizes', 'size', size);
 }
 preview('Chalk', get('white-photo'));
-get('white-model').src = document.querySelector('.intro-photo').src;
 function showWhiteView(onModel) {
   get('white-photo').hidden = onModel;
   get('white-model').hidden = !onModel;
