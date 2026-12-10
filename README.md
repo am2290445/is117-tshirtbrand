@@ -1,19 +1,17 @@
 # Elsewhere — T-shirt Project
 
-This IS117 project compares two websites for the same white T-shirt.
+Elsewhere is a single demo storefront for the Everyday Tee, developed for IS117.
 
-## Open the project
+## Open the storefront
 
-- [Project home](https://am2290445.github.io/is117-tshirtbrand/)
-- [Build A — product first](https://am2290445.github.io/is117-tshirtbrand/build-a/)
-- [Build B — styling ideas first](https://am2290445.github.io/is117-tshirtbrand/build-b/)
+- [Live storefront and style guide](https://am2290445.github.io/is117-tshirtbrand/#style)
 - [How I made the project](https://am2290445.github.io/is117-tshirtbrand/process.html)
 
-Build A uses a calm, simple layout. Build B uses brighter colors and a playful layout. Both show the same shirt, sizes, and sample price.
+Press **Shop** to open two shopping sections. The white Everyday Tee has flat and on-model photos. The color section lets you preview Ink, Moss, and Haze. Each section has separate size and quantity controls.
 
-## About the order demo
+## Demo bag
 
-The checkout is pretend. It does not take payment or place a real order. It saves sample size, quantity, order number, and total in this browser so you can reload the page and see the same information again.
+Add shirts from either section, then select **View bag** to see the side panel. Each shirt has its own Remove button. The bag is saved in the browser, and demo checkout collects no payment or personal information.
 
 ## Project notes
 
@@ -22,4 +20,4 @@ The checkout is pretend. It does not take payment or place a real order. It save
 - [Brand research and project requirements](https://github.com/am2290445/is117-brand-studio/blob/main/SPEC.md)
 - [Learning record](https://github.com/am2290445/is117-brand-studio/blob/main/LEARNING.md)
 
-To view the files on your computer, open index.html for the project home, or build-a/index.html and build-b/index.html for the two websites. No extra software packages are needed.
+Open the root `index.html` locally to run the storefront. No packages are required.
